@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <p id="mesaInfo" style="font-weight:bold;color:green;"></p>
+    <meta charset="UTF-8">
+    <title>Cardápio Digital - UBR Arena Beach</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Ajuste para o logo não ficar gigante e ficar centralizado */
+        header {
+            text-align: center;
+            padding: 15px;
+        }
+        .logo-header {
+            max-width: 200px; /* Ajuste o tamanho conforme desejar */
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="img/WhatsApp Image 2026-01-20 at 21.48.38.jpeg" alt="UBR Arena Beach" class="img logo-header">
+</header>
+
+<section class="cliente">
+  <input id="nome" placeholder="Nome do cliente">
+
+  <select id="tipo" onchange="verificarTipo()">
+    <option value="">Selecione</option>
+    <option value="Entrega">Entrega</option>
+    <option value="Mesa">Mesa</option>
+  </select>
+
+  <div id="enderecoBox" style="display:none;">
+    <input id="endereco" placeholder="Endereço completo para entrega">
+  </div>
+</section>
+
+<main>
+    <section class="menu" id="menu"></section>
+    <aside class="cart">
+        <h2>🧾 Pedido</h2>
+        <ul id="lista"></ul>
+        <p>Total: R$ <span id="total">0</span></p>
+        <button onclick="finalizar()">Enviar Pedido</button>
+    </aside>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

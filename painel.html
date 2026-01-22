@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel do Dono</title>
+</head>
+<body>
+
+<h1>📊 Vendas de Hoje</h1>
+
+<h2>💰 Caixa</h2>
+
+<input id="valorAbertura" placeholder="Valor inicial do caixa">
+<button onclick="abrirCaixa()">Abrir Caixa</button>
+
+<br><br>
+
+<button onclick="fecharCaixa()">Fechar Caixa</button>
+
+<p id="infoCaixa"></p>
+
+<hr>
+
+<p><strong>Pedidos:</strong> <span id="qtd"></span></p>
+<p><strong>Total vendido:</strong> R$ <span id="total"></span></p>
+
+<hr>
+
+<div id="lista"></div>
+
+<hr>
+
+<script>
+if (!localStorage.getItem('logado')) {
+  window.location.href = 'login.html'
+}
+
+fetch('https://SEU_BACKEND.onrender.com/vendas-hoje')
+  .then(r => r.json())
+  .then(d => {
+    document.getElementById('qtd').innerText = d.pedidos
+    document.getElementById('total').innerText = d.total.toFixed(2)
+
+    const div = document.getElementById('lista')
+    d.lista.forEach(p => {
+      const box = document.createElement('div')
+      box.innerHTML = `
+        <p><strong>${p.nome}</strong> - R$ ${p.total}</p>
+        <p>${p.tipo} ${p.endereco || ''}</p>
+        <hr>
+      `
+      div.appendChild(box)
+    })
+  })
+</script>
+
+</body>
+</html>
